@@ -1,6 +1,6 @@
 # Action Manifold Smoothing
 
-Official PyTorch implementation of **Action Manifold Smoothing (AMS)** for high-dimensional model-free reinforcement learning.![AMS](/home/h/Documents/AMS/AMS.png)
+Official PyTorch implementation of **Action Manifold Smoothing (AMS)** for high-dimensional model-free reinforcement learning.![AMS](AMS.png)
 
 AMS addresses a core instability in continuous control: standard Bellman targets evaluate the critic at a single action point, which can make learning highly sensitive to local spikes, pits, and extrapolation errors in the Q-function. Instead of treating the Q-function as a lookup table to memorize, AMS treats it as a landscape to smooth.
 
@@ -8,22 +8,20 @@ AMS addresses a core instability in continuous control: standard Bellman targets
 
 In standard actor-critic methods, the TD target is usually computed from a pointwise value estimate,
 
-$$
-Q(s', \mu(s')).
-$$
+$Q(s', \mu(s')).$
+
 AMS replaces this point estimate with a local neighborhood average around the target action:
 
-$$
-Q_{\mathrm{AMS}}(s') =
+$Q_{\mathrm{AMS}}(s') =
 \frac{1}{2K}
 \sum_{k=1}^{K}
 \left[
 Q(s', \mu(s') + \epsilon u_k)
 +
 Q(s', \mu(s') - \epsilon u_k)
-\right],
-$$
-where \(u_k\) are local perturbation directions and \(\epsilon\) controls the neighborhood radius.
+\right],$
+
+where \($u_k$\) are local perturbation directions and \(\epsilon\) controls the neighborhood radius.
 
 This symmetric neighborhood target suppresses local irregularities while preserving the dominant value trend. In practice, AMS acts as a geometric low-pass filter on the Bellman backup.
 
@@ -44,7 +42,7 @@ Each stage contributes a local amplification factor:
 - \($L_3$\): Q-network curvature;
 - \($L_4$\): TD target computation stability.
 
-Different stabilization methods control different parts of this pathway. AMS mainly acts on the critic-side Bellman backup by smoothing the local Q-landscape around the target action, thereby reducing instability from \(L_3\) and \(L_4\).
+Different stabilization methods control different parts of this pathway. AMS mainly acts on the critic-side Bellman backup by smoothing the local Q-landscape around the target action, thereby reducing instability from \($L_3$\) and \($L_4$\).
 
 ## Where AMS Fits
 
